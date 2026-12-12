@@ -107,7 +107,9 @@ export default function AboutWindow({ showPhoto = true, showIDCard = false }) {
           transition={{ delay: 0.15 }}
           className="flex justify-center overflow-visible"
         >
-          <IDCardWindow />
+          <div id="mobile-id-card">
+            <IDCardWindow />
+          </div>
         </motion.div>
       )}
     </div>

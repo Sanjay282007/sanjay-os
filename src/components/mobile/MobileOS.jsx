@@ -7,6 +7,7 @@ import MobileAppPage from './MobileAppPage';
 import { profile, achievements } from '../../data/portfolio';
 import profileImg from '../../assets/profile.png';
 import SocialSidebar from '../SocialSidebar';
+import wallpaper from '../../assets/wallpaper.jpg';
 
 const AboutWindow = lazy(() => import('../../windows/AboutWindow'));
 const ProjectsWindow = lazy(() => import('../../windows/ProjectsWindow'));
@@ -75,9 +76,14 @@ function MobileProfileTab({ onBack }) {
     <div className="flex-1 overflow-y-auto pb-28 px-4 pt-28 bg-slate-950/80 backdrop-blur-2xl">
       <MobileTabHeader title="About" onBack={onBack} />
       <div className="text-center mb-6">
-        <div className="w-24 h-24 mx-auto rounded-2xl overflow-hidden border-2 border-cyan-400/30 mb-4">
+        <button
+          type="button"
+          onClick={() => document.getElementById('mobile-id-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+          aria-label="Open profile ID card"
+          className="w-24 h-24 mx-auto rounded-2xl overflow-hidden border-2 border-cyan-400/30 mb-4 block"
+        >
           <img src={profileImg} alt={profile.name} className="w-full h-full object-cover" loading="lazy" />
-        </div>
+        </button>
         <h1 className="text-xl font-bold text-white">{profile.name}</h1>
         <p className="text-cyan-400 text-sm">{profile.title} · {profile.subtitle}</p>
       </div>
@@ -125,7 +131,7 @@ function MobileOS({ time, isLaunched, onLaunch, onLogout }) {
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{
-              backgroundImage: 'url("https://mcdn.wallpapersafari.com/medium/35/88/qK2lXs.jpg")',
+              backgroundImage: `url("${wallpaper}")`,
               filter: 'brightness(0.65)' 
             }}
           />
@@ -216,7 +222,7 @@ function MobileOS({ time, isLaunched, onLaunch, onLogout }) {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url("https://mcdn.wallpapersafari.com/medium/35/88/qK2lXs.jpg")',
+            backgroundImage: `url("${wallpaper}")`,
             filter: 'brightness(0.65)' 
           }}
         />

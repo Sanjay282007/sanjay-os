@@ -4,6 +4,7 @@ import { useState, memo } from 'react';
 import { FileDown, Bot } from 'lucide-react';
 import SocialSidebar from './SocialSidebar';
 import { profile } from '../data/portfolio';
+import wallpaper from '../assets/wallpaper.jpg';
 
 const bootMessages = [
   'Initializing SANJAY OS...',
@@ -65,12 +66,12 @@ function DesktopHome({ isLaunched, onLaunch, compact = false }) {
     <div className={`fixed inset-0 isolate bg-slate-950 pt-0 pb-0 overflow-hidden ${isLaunched ? 'z-10' : 'z-[60]'} font-sans selection:bg-cyan-500/30`}>
       <div className="absolute inset-0 z-0 pointer-events-none">
   {/* Wallpaper Image */}
-  <div 
-    className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+  <div
+    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
     style={{
-      backgroundImage: 'url("https://mcdn.wallpapersafari.com/medium/35/88/qK2lXs.jpg")',
+      backgroundImage: `url(${wallpaper})`,
       filter: 'brightness(0.65)'
-    }} 
+    }}
   />
   {/* Light tint so desktop icons and text remain readable */}
   <div className="absolute inset-0 bg-slate-950/25" />
@@ -120,7 +121,7 @@ function DesktopHome({ isLaunched, onLaunch, compact = false }) {
             exit={{ opacity: 0, scale: 1.1, filter: 'blur(20px)' }}
             className="absolute inset-0 z-20 flex flex-col items-center justify-center overflow-y-auto bg-slate-950/40"
           >
-            <motion.div 
+            <motion.div
               style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d', perspective: 1000 }}
               className="relative w-full max-w-4xl px-6 flex flex-col items-center text-center pt-10 z-10 min-h-[85vh] justify-center gap-6"
             >
@@ -142,9 +143,9 @@ function DesktopHome({ isLaunched, onLaunch, compact = false }) {
                 </div>
 
                 {/* Current Mission Section */}
-                <motion.div 
-                  initial={{ opacity: 0 }} 
-                  animate={{ opacity: 1 }} 
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 }}
                   className="inline-flex items-center gap-3 px-4 py-2 bg-cyan-500/5 border border-cyan-500/20 rounded-lg mb-8 group hover:bg-cyan-500/10 transition-colors"
                 >

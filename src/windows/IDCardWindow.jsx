@@ -9,7 +9,17 @@ export default function IDCardWindow() {
   const primaryEducation = education[0];
 
   return (
-    <div className="min-h-full flex flex-col items-center justify-center p-4 sm:p-6">
+    <motion.div
+      initial={{ opacity: 0, y: 12, scale: 0.96 }}
+      animate={{ opacity: 1, y: [0, -7, 0], scale: 1, rotateZ: [-0.5, 0.5, -0.5] }}
+      transition={{
+        opacity: { duration: 0.3 },
+        scale: { type: 'spring', stiffness: 220, damping: 18 },
+        y: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+        rotateZ: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
+      }}
+      className="min-h-full flex flex-col items-center justify-center p-4 sm:p-6"
+    >
       <div className="relative mt-12">
         {/* Compact woven lanyard and release clip */}
         <div className="absolute left-1/2 top-[-58px] z-20 h-[76px] w-10 -translate-x-1/2">
@@ -43,7 +53,7 @@ export default function IDCardWindow() {
           >
             {/* Front */}
             <div
-              className="absolute inset-0 overflow-hidden rounded-[18px] border border-cyan-300/20 bg-slate-950/95 shadow-[0_18px_45px_rgba(0,0,0,0.48)]"
+              className="absolute inset-0 overflow-hidden rounded-[18px] border border-cyan-300/30 bg-slate-950/95 shadow-[0_28px_70px_rgba(0,0,0,0.72),0_12px_35px_rgba(34,211,238,0.14)] ring-1 ring-white/5"
               style={{ backfaceVisibility: 'hidden' }}
             >
               <div className="absolute left-1/2 top-2 z-10 h-2 w-16 -translate-x-1/2 rounded-full border border-slate-700 bg-slate-950/80" />
@@ -57,11 +67,11 @@ export default function IDCardWindow() {
               </div>
 
               <div className="relative px-6">
-                <div className="absolute left-1/2 top-[-48px] h-[112px] w-[112px] -translate-x-1/2 rounded-[22px] border-[4px] border-slate-950 bg-slate-900 p-1 shadow-[0_12px_35px_rgba(34,211,238,0.18)]">
+                <div className="absolute left-1/2 top-[10px] h-[112px] w-[112px] -translate-x-1/2 rounded-[22px] border-[4px] border-slate-950 bg-slate-900 p-1 shadow-[0_12px_35px_rgba(34,211,238,0.18)]">
                   <img src={profileImg} alt={profile.name} className="h-full w-full rounded-[21px] object-cover" />
                 </div>
 
-                <div className="pt-[74px] text-center px-1">
+                <div className="pt-[132px] text-center px-1">
                   <h2 className="text-base font-black uppercase leading-tight tracking-tight text-white">
                     Sanjay<br />Theretipally
                   </h2>
@@ -88,19 +98,19 @@ export default function IDCardWindow() {
 
             {/* Back */}
             <div
-              className="absolute inset-0 overflow-hidden rounded-[18px] border border-cyan-300/20 bg-slate-950/95 p-3 shadow-[0_18px_45px_rgba(0,0,0,0.48)]"
+              className="absolute inset-0 overflow-hidden rounded-[18px] border border-cyan-300/30 bg-slate-950/95 p-3 shadow-[0_28px_70px_rgba(0,0,0,0.72),0_12px_35px_rgba(34,211,238,0.14)] ring-1 ring-white/5"
               style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
             >
-              <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
-                <div>
-                  <p className="text-[9px] font-bold tracking-[0.28em] text-cyan-400">CANDIDATE INFO</p>
-                  <p className="mt-1 text-sm font-bold text-white">Sanjay Theretipally</p>
+              <div className="mb-2.5 mt-1 flex min-h-[46px] items-center justify-between border-b border-white/10 pb-2">
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap text-[9px] leading-tight font-bold tracking-[0.12em] text-cyan-400">CANDIDATE INFO</p>
+                  <p className="mt-1 text-[12px] leading-tight font-bold text-white">Sanjay Theretipally</p>
                 </div>
-                <div className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-xs font-black text-cyan-300">ST</div>
+                <div className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 text-xs font-black text-cyan-300">ST</div>
               </div>
 
-              <div className="space-y-1.5">
-                <section className="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+              <div className="grid gap-1.5">
+                <section className="w-full rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-left">
                   <div className="mb-1 flex items-center gap-1.5 text-cyan-400">
                     <GraduationCap size={12} />
                     <h3 className="text-[8px] font-bold uppercase tracking-widest">Academic Details</h3>
@@ -113,7 +123,7 @@ export default function IDCardWindow() {
                   </div>
                 </section>
 
-                <section className="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+                <section className="w-full rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-left">
                   <div className="mb-1 flex items-center gap-1.5 text-cyan-400">
                     <Cpu size={12} />
                     <h3 className="text-[8px] font-bold uppercase tracking-widest">Technical Skills</h3>
@@ -127,12 +137,12 @@ export default function IDCardWindow() {
                   </div>
                 </section>
 
-                <section className="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+                <section className="w-full rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-left">
                   <div className="mb-1 flex items-center gap-1.5 text-cyan-400">
                     <Briefcase size={12} />
                     <h3 className="text-[8px] font-bold uppercase tracking-widest">Internships</h3>
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     {experiences.map((experience) => (
                       <div key={experience.role} className="border-l border-cyan-400/30 pl-1.5">
                         <p className="text-[8px] font-semibold leading-tight text-white">{experience.role}</p>
@@ -148,6 +158,6 @@ export default function IDCardWindow() {
           </motion.div>
         </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
