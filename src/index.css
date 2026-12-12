@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: #020817;
+    background-image: url("https://mcdn.wallpapersafari.com/medium/35/88/qK2lXs.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060d20;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22d3ee44;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22d3ee88;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .glass-card {
+    background: rgba(6, 13, 32, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 211, 238, 0.1);
+  }
+  .neon-text {
+    text-shadow: 0 0 20px #22d3ee, 0 0 40px #22d3ee44;
+  }
+  .neon-border {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 15px rgba(34, 211, 238, 0.05);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #22d3ee, #3b82f6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text-blue {
+    background: linear-gradient(135deg, #60a5fa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .dot-bg {
+    background-image: radial-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .skill-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22d3ee, #3b82f6);
+    border-radius: 2px;
+    transition: width 1.5s ease;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  @keyframes scrollX {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .auto-scroll {
+    animation: scrollX 16s linear infinite;
+    will-change: transform;
+  }
+  .auto-scroll.paused {
+    animation-play-state: paused;
+  }
+  .cursor-grab {
+    cursor: grab;
+  }
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .landing-ambient-glows {
+    background:
+      radial-gradient(ellipse 50% 40% at 20% 30%, rgba(34, 211, 238, 0.08), transparent),
+      radial-gradient(ellipse 40% 50% at 80% 70%, rgba(139, 92, 246, 0.06), transparent);
+  }
+}
